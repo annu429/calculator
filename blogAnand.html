@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog Anand</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+
+    .navbar {
+      background: #18233a;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #18233a, #315c96);
+      color: #fff;
+    }
+
+    .hero mark {
+      background: #ffc107;
+      color: #18233a;
+      padding: 0 0.15em;
+    }
+
+    .post-card {
+      border: 0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0.75rem 1.5rem rgba(24, 35, 58, 0.12);
+    }
+
+    .post-card img {
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .category-pill {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Blog Anand</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#posts">Articles</a></li>
+          <li class="nav-item"><a class="nav-link" href="#subscribe">Subscribe</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <p class="text-warning fw-semibold mb-2">Ideas for curious minds</p>
+          <h1 class="display-4 fw-bold">Welcome to <mark>Blog Anand</mark></h1>
+          <p class="lead mb-0">Thoughtful stories about technology, learning, travel, and everyday creativity.</p>
+        </div>
+        <div class="col-lg-4">
+          <div class="input-group input-group-lg">
+            <input id="searchInput" class="form-control" type="search" placeholder="Search articles" aria-label="Search articles">
+            <button id="clearSearch" class="btn btn-warning" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <h2 class="h3 mb-0" id="posts">Latest articles</h2>
+      <div id="categoryFilters" class="d-flex flex-wrap gap-2" aria-label="Filter articles by category">
+        <button class="btn btn-dark btn-sm category-pill active" type="button" data-category="All">All</button>
+        <button class="btn btn-outline-dark btn-sm category-pill" type="button" data-category="Technology">Technology</button>
+        <button class="btn btn-outline-dark btn-sm category-pill" type="button" data-category="Learning">Learning</button>
+        <button class="btn btn-outline-dark btn-sm category-pill" type="button" data-category="Lifestyle">Lifestyle</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="postGrid">
+      <div class="col-md-6 col-lg-4 post-item" data-category="Technology" data-title="Building better habits in a digital world">
+        <article class="card post-card h-100 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Laptop in a bright workspace">
+          <div class="card-body">
+            <span class="badge text-bg-primary mb-2">Technology</span>
+            <h3 class="h5 card-title">Building Better Habits in a Digital World</h3>
+            <p class="card-text text-secondary">Simple systems that help us focus, learn continuously, and make technology work for us.</p>
+          </div>
+          <div class="card-footer bg-white border-0 pb-3">
+            <small class="text-secondary">December 17, 2026 · 5 min read</small>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 post-item" data-category="Learning" data-title="The art of learning without burnout">
+        <article class="card post-card h-100 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Notebook and writing tools on a desk">
+          <div class="card-body">
+            <span class="badge text-bg-success mb-2">Learning</span>
+            <h3 class="h5 card-title">The Art of Learning Without Burnout</h3>
+            <p class="card-text text-secondary">Why consistency, rest, and curiosity matter more than trying to do everything at once.</p>
+          </div>
+          <div class="card-footer bg-white border-0 pb-3">
+            <small class="text-secondary">December 10, 2026 · 4 min read</small>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 post-item" data-category="Lifestyle" data-title="A quiet weekend away from the noise">
+        <article class="card post-card h-100 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Person looking across a peaceful landscape">
+          <div class="card-body">
+            <span class="badge text-bg-warning mb-2">Lifestyle</span>
+            <h3 class="h5 card-title">A Quiet Weekend Away from the Noise</h3>
+            <p class="card-text text-secondary">A short reflection on slowing down, changing your surroundings, and noticing the details.</p>
+          </div>
+          <div class="card-footer bg-white border-0 pb-3">
+            <small class="text-secondary">December 3, 2026 · 3 min read</small>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <p id="noResults" class="text-center text-secondary d-none py-5">No articles match your search.</p>
+
+    <section id="subscribe" class="mt-5 rounded-3 p-4 p-md-5 text-center" style="background:#e8eef7">
+      <h2 class="h3">Enjoyed the stories?</h2>
+      <p class="text-secondary">Get one thoughtful article in your inbox every week.</p>
+      <form id="subscribeForm" class="row justify-content-center g-2 mx-auto" style="max-width:600px">
+        <div class="col-sm-8">
+          <label class="visually-hidden" for="emailInput">Email address</label>
+          <input id="emailInput" type="email" class="form-control" placeholder="you@example.com" required>
+        </div>
+        <div class="col-sm-auto">
+          <button class="btn btn-dark w-100" type="submit">Subscribe</button>
+        </div>
+      </form>
+      <div id="subscribeMessage" class="alert alert-success mt-3 mb-0 d-none mx-auto" style="max-width:600px" role="status"></div>
+    </section>
+  </main>
+
+  <footer class="border-top py-4 text-center text-secondary">
+    <div class="container">
+      <small>&copy; <span id="year"></span> Blog Anand</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const postItems = [...document.querySelectorAll(".post-item")];
+    const categoryButtons = [...document.querySelectorAll(".category-pill")];
+    const noResults = document.getElementById("noResults");
+    let activeCategory = "All";
+
+    function filterPosts() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      postItems.forEach((post) => {
+        const matchesCategory =
+          activeCategory === "All" || post.dataset.category === activeCategory;
+        const matchesSearch =
+          query === "" || post.dataset.title.toLowerCase().includes(query);
+        const visible = matchesCategory && matchesSearch;
+
+        post.classList.toggle("d-none", !visible);
+        if (visible) visibleCount += 1;
+      });
+
+      noResults.classList.toggle("d-none", visibleCount !== 0);
+    }
+
+    searchInput.addEventListener("input", filterPosts);
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      filterPosts();
+    });
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+
+        categoryButtons.forEach((item) => {
+          item.classList.remove("btn-dark", "active");
+          item.classList.add("btn-outline-dark");
+        });
+
+        button.classList.remove("btn-outline-dark");
+        button.classList.add("btn-dark", "active");
+        filterPosts();
+      });
+    });
+
+    document.getElementById("subscribeForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const emailInput = document.getElementById("emailInput");
+      const message = document.getElementById("subscribeMessage");
+
+      message.textContent = `Thanks! Updates will be sent to ${emailInput.value}.`;
+      message.classList.remove("d-none");
+      event.currentTarget.reset();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
